@@ -75,7 +75,7 @@
   height: 100%;
   border-radius: var(--radius-xl);
   border: 2px solid rgba(255, 255, 255, 0.25);
-  background: linear-gradient(135deg, #12121a, #0a0a10);
+  background: linear-gradient(135deg, #141414, #080808);
   align-items: center;
   justify-content: center;
   overflow: hidden;
@@ -97,7 +97,7 @@
   align-items: center;
   gap: var(--space-sm);
   padding: 0.75rem 1rem;
-  background: rgba(8, 8, 16, 0.95);
+  background: rgba(8, 8, 8, 0.95);
   backdrop-filter: blur(20px);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);

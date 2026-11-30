@@ -108,13 +108,24 @@ export default function Hero() {
 
         {/* ── RIGHT COLUMN ────────────────────────────── */}
         <div className="hero__visual" aria-hidden="true">
-          {/* Full-body Avatar */}
-          <div className="hero__avatar-wrap">
-            <div className="hero__avatar-glow" />
-            <div className="hero__avatar-ground" />
-            <div className="hero__avatar-ground-contact" />
+          <div className="hero__stage">
+            {/* Ambient & Floor Stage Lighting */}
+            <div className="hero__stage-ambient" />
+            <div className="hero__stage-floor-glow" />
+            <div className="hero__stage-floor-specular" />
+            <div className="hero__stage-contact-pedestal" />
+            <div className="hero__stage-contact-shoes" />
 
-            <div className="hero__avatar">
+            {/* 3D Monolithic Pedestal */}
+            <div className="hero__pedestal">
+              <div className="hero__pedestal-top" />
+              <div className="hero__pedestal-front">
+                <div className="hero__pedestal-edge" />
+              </div>
+            </div>
+
+            {/* Full-body Avatar Person */}
+            <div className="hero__avatar-container">
               <img
                 src={profile.hero.portraitImage}
                 alt="Anuranj V – Data Analyst"

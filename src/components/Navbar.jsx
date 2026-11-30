@@ -87,7 +87,7 @@ export default function Navbar() {
         <a
           href={profile.resumePath}
           download="Anuranj_V_Resume.pdf"
-          className="btn btn-primary navbar__cv-btn"
+          className="btn btn-outline navbar__cv-btn"
           aria-label="Download CV"
           title="Download CV"
         >

@@ -11,7 +11,7 @@ const certificates = [
     description: "Database queries, tables, aggregations, joins, filtering, and relational database management.",
     certificateFile: "",
     certificateUrl: "",
-    color: "#00758F",
+    color: "#FFFFFF",
   },
   {
     id: 2,
@@ -21,7 +21,7 @@ const certificates = [
     description: "Core algorithms, data structures, data analysis concepts, and object-oriented Python programming.",
     certificateFile: "",
     certificateUrl: "",
-    color: "#3776AB",
+    color: "#C4C4C4",
   },
   {
     id: 3,
@@ -31,7 +31,7 @@ const certificates = [
     description: "Hands-on workshop covering data modeling, DAX queries, customer analytics, and interactive dashboard creation in Microsoft Power BI.",
     certificateFile: "",
     certificateUrl: "",
-    color: "#F2C811",
+    color: "#FFFFFF",
   },
   {
     id: 4,
@@ -41,7 +41,7 @@ const certificates = [
     description: "Foundational certification on artificial intelligence, large language models, generative AI architectures, and practical cloud AI capabilities.",
     certificateFile: "",
     certificateUrl: "",
-    color: "#FF9900",
+    color: "#C4C4C4",
   },
   {
     id: 5,
@@ -51,7 +51,7 @@ const certificates = [
     description: "Practical training on implementing Azure Cognitive Services APIs for image classification, visual object detection, and computer vision integration.",
     certificateFile: "",
     certificateUrl: "",
-    color: "#0078D4",
+    color: "#FFFFFF",
   },
   {
     id: 6,
@@ -61,7 +61,7 @@ const certificates = [
     description: "Professional workplace skills focusing on active collaboration, stakeholder presentation, clear technical articulation, and agile teamwork.",
     certificateFile: "",
     certificateUrl: "",
-    color: "#8B5CF6",
+    color: "#C4C4C4",
   },
 ];
 
