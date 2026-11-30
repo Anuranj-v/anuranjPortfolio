@@ -280,8 +280,8 @@
   align-items: flex-end;
   justify-content: center;
   height: 580px;
-  width: 242px;
-  margin-right: 25px;
+  width: 160px;
+  margin-right: 40px;
   z-index: 1;
 }
 
@@ -289,8 +289,8 @@
 .hero__floor-spotlight-pedestal {
   position: absolute;
   bottom: -10px;
-  right: calc(100% - 95px);
-  width: 200px;
+  right: calc(100% - 70px);
+  width: 190px;
   height: 30px;
   border-radius: 50%;
   background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.15) 50%, transparent 75%);
@@ -303,8 +303,9 @@
 .hero__floor-spotlight-shoes {
   position: absolute;
   bottom: -10px;
-  left: 15px;
-  width: 220px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
   height: 30px;
   border-radius: 50%;
   background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.18) 50%, transparent 75%);
@@ -317,8 +318,8 @@
 .hero__floor-shadow-pedestal {
   position: absolute;
   bottom: -2px;
-  right: calc(100% - 55px);
-  width: 165px;
+  right: calc(100% - 25px);
+  width: 150px;
   height: 9px;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, transparent 75%);
@@ -331,8 +332,9 @@
 .hero__floor-shadow-shoes {
   position: absolute;
   bottom: -2px;
-  left: 40px;
-  width: 175px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
   height: 9px;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, transparent 75%);
@@ -344,10 +346,10 @@
 /* ── 3D Monolithic Pedestal ──────────────────────────────── */
 .hero__pedestal {
   position: absolute;
-  right: calc(100% - 54px);
-  top: 34.8%;
-  height: 65.2%;
-  width: 165px;
+  right: calc(100% - 25px);
+  top: 36%;
+  height: 64%;
+  width: 150px;
   z-index: 1;
   pointer-events: none;
 }
@@ -490,18 +492,18 @@
 
   .hero__avatar-unit {
     height: 480px;
-    width: 200px;
-    margin-right: 15px;
+    width: 130px;
+    margin-right: 20px;
   }
 
   .hero__pedestal {
-    width: 140px;
-    right: calc(100% - 45px);
+    width: 125px;
+    right: calc(100% - 20px);
   }
 
   .hero__floor-shadow-pedestal {
-    width: 140px;
-    right: calc(100% - 45px);
+    width: 125px;
+    right: calc(100% - 20px);
   }
 }
 
@@ -514,17 +516,17 @@
 
   .hero__avatar-unit {
     height: 400px;
-    width: 167px;
-    margin-right: 10px;
+    width: 110px;
+    margin-right: 15px;
   }
 
   .hero__pedestal {
-    width: 115px;
-    right: calc(100% - 38px);
+    width: 105px;
+    right: calc(100% - 16px);
   }
 
   .hero__floor-shadow-pedestal {
-    width: 115px;
-    right: calc(100% - 38px);
+    width: 105px;
+    right: calc(100% - 16px);
   }
 }
