@@ -111,6 +111,9 @@ export default function Hero() {
           {/* Full-body Avatar */}
           <div className="hero__avatar-wrap">
             <div className="hero__avatar-glow" />
+            <div className="hero__avatar-ground" />
+            <div className="hero__avatar-ground-contact" />
+
             <div className="hero__avatar">
               <img
                 src={profile.hero.portraitImage}
@@ -126,20 +129,21 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Floating analytics cards */}
-            <div className="hero__float-card hero__float-card--tl">
-              <BarChart2 size={14} className="hero__float-icon" />
-              <span>Analytics</span>
+            {/* Arm rest KPI console card */}
+            <div className="hero__float-card hero__float-card--arm">
+              <div className="hero__float-arm-icon-wrap">
+                <BarChart2 size={16} className="hero__float-icon" />
+              </div>
+              <div className="hero__float-arm-content">
+                <span className="hero__float-label">Live Analytics</span>
+                <span className="hero__float-value">SQL • Power BI • Python</span>
+              </div>
             </div>
 
+            {/* Shoulder KPI card */}
             <div className="hero__float-card hero__float-card--tr">
               <TrendingUp size={14} className="hero__float-icon" />
-              <span>+24.5%</span>
-            </div>
-
-            <div className="hero__float-card hero__float-card--bl">
-              <span className="hero__float-label">Insights</span>
-              <span className="hero__float-value">Live</span>
+              <span>+24.5% Performance</span>
             </div>
           </div>
         </div>
