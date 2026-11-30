@@ -109,17 +109,40 @@ export default function Hero() {
         {/* ── RIGHT COLUMN ────────────────────────────── */}
         <div className="hero__visual" aria-hidden="true">
           <div className="hero__stage">
-            <img
-              src={profile.hero.portraitImage}
-              alt="Anuranj V – Data Analyst"
-              className="hero__avatar-composite-img"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-                e.currentTarget.nextElementSibling.style.display = 'flex';
-              }}
-            />
-            <div className="hero__avatar-placeholder">
-              <span>AV</span>
+            {/* Ambient Lighting & Stage Floor Glow */}
+            <div className="hero__stage-ambient" />
+            <div className="hero__floor-ambient" />
+
+            {/* Avatar & Attached 3D Pedestal Unit */}
+            <div className="hero__avatar-unit">
+              {/* Floor spotlight under pedestal and shoes */}
+              <div className="hero__floor-spotlight-pedestal" />
+              <div className="hero__floor-spotlight-shoes" />
+
+              {/* 3D Matte-Black Pedestal */}
+              <div className="hero__pedestal" aria-hidden="true">
+                <div className="hero__pedestal-top" />
+                <div className="hero__pedestal-front" />
+                <div className="hero__pedestal-edge" />
+              </div>
+
+              {/* Contact shadows */}
+              <div className="hero__floor-shadow-pedestal" />
+              <div className="hero__floor-shadow-shoes" />
+
+              {/* Full-Body Avatar */}
+              <img
+                src={profile.hero.portraitImage}
+                alt="Anuranj V – Data Analyst"
+                className="hero__avatar-img"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                  e.currentTarget.nextElementSibling.style.display = 'flex';
+                }}
+              />
+              <div className="hero__avatar-placeholder">
+                <span>AV</span>
+              </div>
             </div>
           </div>
         </div>

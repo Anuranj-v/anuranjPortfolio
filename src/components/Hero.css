@@ -231,29 +231,177 @@
   width: 100%;
 }
 
-/* Full-body Avatar Stage with Integrated 3D Monolithic Pedestal */
+/* Full-body Avatar Stage with Relative Locked 3D Pedestal */
 .hero__stage {
   position: relative;
   display: flex;
   align-items: flex-end;
-  justify-content: center;
+  justify-content: flex-end;
   width: 100%;
   max-width: 480px;
-  height: 620px;
+  height: 600px;
   margin: 0 auto;
 }
 
-.hero__avatar-composite-img {
+/* Back ambient halo */
+.hero__stage-ambient {
+  position: absolute;
+  top: 5%;
+  right: 15px;
+  width: 320px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08) 0%, transparent 68%);
+  filter: blur(60px);
+  animation: pulseGlow 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Floor ambient spotlight glow */
+.hero__floor-ambient {
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 460px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 55%, transparent 75%);
+  filter: blur(14px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Main Avatar & Locked Pedestal Unit */
+.hero__avatar-unit {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 580px;
+  width: 242px;
+  margin-right: 25px;
+  z-index: 1;
+}
+
+/* Floor spotlight under pedestal */
+.hero__floor-spotlight-pedestal {
+  position: absolute;
+  bottom: -10px;
+  right: calc(100% - 95px);
+  width: 200px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.15) 50%, transparent 75%);
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Floor spotlight under shoes */
+.hero__floor-spotlight-shoes {
+  position: absolute;
+  bottom: -10px;
+  left: 15px;
+  width: 220px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.18) 50%, transparent 75%);
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Contact shadow beneath pedestal */
+.hero__floor-shadow-pedestal {
+  position: absolute;
+  bottom: -2px;
+  right: calc(100% - 55px);
+  width: 165px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, transparent 75%);
+  filter: blur(3px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Contact shadow beneath shoes */
+.hero__floor-shadow-shoes {
+  position: absolute;
+  bottom: -2px;
+  left: 40px;
+  width: 175px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, transparent 75%);
+  filter: blur(3px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ── 3D Monolithic Pedestal ──────────────────────────────── */
+.hero__pedestal {
+  position: absolute;
+  right: calc(100% - 54px);
+  top: 34.8%;
+  height: 65.2%;
+  width: 165px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Top Face with 3D Depth */
+.hero__pedestal-top {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 100%;
+  height: 22px;
+  background: linear-gradient(135deg, #2e303a 0%, #1c1d25 60%, #121319 100%);
+  clip-path: polygon(10% 0%, 98% 0%, 100% 100%, 0% 100%);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.4);
+}
+
+/* Front Face */
+.hero__pedestal-front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #18191f 0%, #111216 40%, #08080a 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: -8px 0 25px rgba(0, 0, 0, 0.65);
+}
+
+/* Specular Vertical Edge */
+.hero__pedestal-edge {
+  position: absolute;
+  top: -20px;
+  right: 0;
+  width: 2px;
+  height: calc(100% + 20px);
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 30%, rgba(255, 255, 255, 0.75) 60%, rgba(255, 255, 255, 0.2) 85%, transparent 100%);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 22px rgba(255, 255, 255, 0.35);
+  z-index: 2;
+}
+
+/* Full-body Avatar Image */
+.hero__avatar-img {
+  position: relative;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.85));
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 25px rgba(255, 255, 255, 0.08));
   transition: transform var(--transition-base);
   z-index: 2;
 }
 
-.hero__stage:hover .hero__avatar-composite-img {
+.hero__avatar-unit:hover .hero__avatar-img {
   transform: translateY(-3px) scale(1.01);
 }
 
@@ -336,7 +484,24 @@
 
   .hero__stage {
     max-width: 420px;
-    height: 540px;
+    height: 500px;
+    justify-content: center;
+  }
+
+  .hero__avatar-unit {
+    height: 480px;
+    width: 200px;
+    margin-right: 15px;
+  }
+
+  .hero__pedestal {
+    width: 140px;
+    right: calc(100% - 45px);
+  }
+
+  .hero__floor-shadow-pedestal {
+    width: 140px;
+    right: calc(100% - 45px);
   }
 }
 
@@ -344,5 +509,22 @@
   .hero__stage {
     max-width: 320px;
     height: 420px;
+    justify-content: center;
+  }
+
+  .hero__avatar-unit {
+    height: 400px;
+    width: 167px;
+    margin-right: 10px;
+  }
+
+  .hero__pedestal {
+    width: 115px;
+    right: calc(100% - 38px);
+  }
+
+  .hero__floor-shadow-pedestal {
+    width: 115px;
+    right: calc(100% - 38px);
   }
 }
