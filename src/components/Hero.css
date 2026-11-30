@@ -239,15 +239,15 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 480px;
-  height: 640px;
+  max-width: 420px;
+  height: 600px;
 }
 
 .hero__avatar-glow,
 .hero__portrait-glow {
   position: absolute;
-  width: 75%;
-  height: 85%;
+  width: 80%;
+  height: 90%;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
   filter: blur(55px);
@@ -258,30 +258,30 @@
 
 .hero__avatar-ground {
   position: absolute;
-  bottom: 0px;
+  bottom: -4px;
   left: 50%;
   transform: translateX(-50%);
-  width: 280px;
-  height: 28px;
+  width: 240px;
+  height: 20px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 40%, transparent 75%);
-  filter: blur(8px);
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 45%, transparent 75%);
+  filter: blur(6px);
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .hero__avatar-ground-contact {
   position: absolute;
-  bottom: 4px;
+  bottom: 0px;
   left: 50%;
   transform: translateX(-50%);
-  width: 200px;
-  height: 14px;
+  width: 180px;
+  height: 10px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, transparent 70%);
-  filter: blur(4px);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, transparent 75%);
+  filter: blur(3px);
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .hero__avatar,
@@ -292,7 +292,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1;
+  z-index: 2;
 }
 
 .hero__avatar-img,
@@ -352,9 +352,9 @@
 
 /* Arm-rest console badge */
 .hero__float-card--arm {
-  top: 43.5%;
-  left: 15px;
-  animation: floatY 4s ease-in-out infinite;
+  top: 34.5%;
+  left: -40px;
+  z-index: 1;
   border-left: 3px solid #ffffff;
 }
 
@@ -391,8 +391,9 @@
 
 /* Shoulder badge */
 .hero__float-card--tr {
-  top: 19%;
-  right: 15px;
+  top: 14%;
+  right: -10px;
+  z-index: 3;
   color: #4ade80;
   border-color: rgba(74, 222, 128, 0.3);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(74, 222, 128, 0.15);
