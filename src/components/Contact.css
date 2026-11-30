@@ -245,9 +245,9 @@ a:hover .contact__item-arrow {
   align-items: center;
   gap: var(--space-sm);
   font-size: 0.82rem;
-  color: #4ade80;
-  background: rgba(74,222,128,0.08);
-  border: 1px solid rgba(74,222,128,0.2);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: var(--radius-md);
   padding: 0.75rem 1rem;
   animation: fadeInUp 0.3s ease;
