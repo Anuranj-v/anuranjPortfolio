@@ -225,69 +225,64 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-xl);
+  justify-content: center;
   animation: fadeInUp 0.8s 0.2s ease both;
   position: relative;
+  width: 100%;
 }
 
-/* Portrait */
+/* Full-body Avatar */
+.hero__avatar-wrap,
 .hero__portrait-wrap {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 320px;
-  height: 320px;
+  width: 100%;
+  max-width: 440px;
+  height: 560px;
 }
 
-.hero__portrait-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  animation: rotateSlow linear infinite;
-}
-
-.hero__portrait-ring--outer {
-  inset: -20px;
-  border-color: rgba(255, 255, 255, 0.3);
-  border-style: dashed;
-  animation-duration: 20s;
-}
-
-.hero__portrait-ring--inner {
-  inset: -8px;
-  border-color: rgba(255, 255, 255, 0.2);
-  animation-duration: 12s;
-  animation-direction: reverse;
-}
-
+.hero__avatar-glow,
 .hero__portrait-glow {
   position: absolute;
-  inset: -30px;
+  width: 75%;
+  height: 80%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 70%);
-  filter: blur(20px);
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+  filter: blur(55px);
   animation: pulseGlow 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
 }
 
+.hero__avatar,
 .hero__portrait {
-  width: 270px;
-  height: 270px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 3px solid rgba(255, 255, 255, 0.6);
-  background: linear-gradient(135deg, #12121a, #0a0a10);
   position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   z-index: 1;
-  box-shadow: 0 0 40px rgba(255, 255, 255, 0.2), inset 0 0 40px rgba(0, 0, 0, 0.5);
 }
 
+.hero__avatar-img,
 .hero__portrait-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 30px rgba(255, 255, 255, 0.08));
+  transition: transform var(--transition-base);
 }
 
+.hero__avatar-wrap:hover .hero__avatar-img,
+.hero__portrait-wrap:hover .hero__portrait-img {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.hero__avatar-placeholder,
 .hero__portrait-placeholder {
   display: none;
   width: 100%;
@@ -296,7 +291,6 @@
   justify-content: center;
   font-size: 3.5rem;
   font-weight: 900;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
   color: #ffffff;
   letter-spacing: -0.05em;
 }
@@ -322,22 +316,22 @@
 }
 
 .hero__float-card--tl {
-  top: 0;
-  left: -20px;
+  top: 10%;
+  left: -15px;
   animation-delay: 0s;
 }
 
 .hero__float-card--tr {
-  top: 20px;
-  right: -20px;
+  top: 22%;
+  right: -15px;
   color: #4ade80;
   border-color: rgba(74, 222, 128, 0.2);
   animation-delay: 1s;
 }
 
 .hero__float-card--bl {
-  bottom: 10px;
-  left: -30px;
+  bottom: 12%;
+  left: -20px;
   flex-direction: column;
   align-items: flex-start;
   animation-delay: 0.5s;
@@ -424,18 +418,21 @@
     justify-content: center;
   }
 
+  .hero__avatar-wrap,
   .hero__portrait-wrap {
-    width: 220px;
-    height: 220px;
-  }
-
-  .hero__portrait {
-    width: 180px;
-    height: 180px;
+    width: 100%;
+    max-width: 360px;
+    height: 480px;
   }
 }
 
 @media (max-width: 480px) {
+  .hero__avatar-wrap,
+  .hero__portrait-wrap {
+    max-width: 290px;
+    height: 400px;
+  }
+
   .hero__float-card--tl,
   .hero__float-card--tr,
   .hero__float-card--bl {

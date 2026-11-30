@@ -108,23 +108,20 @@ export default function Hero() {
 
         {/* ── RIGHT COLUMN ────────────────────────────── */}
         <div className="hero__visual" aria-hidden="true">
-          {/* Portrait */}
-          <div className="hero__portrait-wrap">
-            <div className="hero__portrait-ring hero__portrait-ring--outer" />
-            <div className="hero__portrait-ring hero__portrait-ring--inner" />
-            <div className="hero__portrait-glow" />
-            <div className="hero__portrait">
-              {/* Replace /images/portrait.jpg with your actual photo */}
+          {/* Full-body Avatar */}
+          <div className="hero__avatar-wrap">
+            <div className="hero__avatar-glow" />
+            <div className="hero__avatar">
               <img
                 src={profile.hero.portraitImage}
                 alt="Anuranj V – Data Analyst"
-                className="hero__portrait-img"
+                className="hero__avatar-img"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
                   e.currentTarget.nextElementSibling.style.display = 'flex';
                 }}
               />
-              <div className="hero__portrait-placeholder">
+              <div className="hero__avatar-placeholder">
                 <span>AV</span>
               </div>
             </div>
