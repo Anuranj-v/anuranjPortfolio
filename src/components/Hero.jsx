@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ArrowRight, Mail, TrendingUp, BarChart2, Activity } from 'lucide-react';
+import { ArrowRight, Mail, Activity } from 'lucide-react';
 import profile from '../data/profile';
 import './Hero.css';
 
@@ -127,23 +127,6 @@ export default function Hero() {
               <div className="hero__avatar-placeholder">
                 <span>AV</span>
               </div>
-            </div>
-
-            {/* Arm rest KPI console card */}
-            <div className="hero__float-card hero__float-card--arm">
-              <div className="hero__float-arm-icon-wrap">
-                <BarChart2 size={16} className="hero__float-icon" />
-              </div>
-              <div className="hero__float-arm-content">
-                <span className="hero__float-label">Live Analytics</span>
-                <span className="hero__float-value">SQL • Power BI • Python</span>
-              </div>
-            </div>
-
-            {/* Shoulder KPI card */}
-            <div className="hero__float-card hero__float-card--tr">
-              <TrendingUp size={14} className="hero__float-icon" />
-              <span>+24.5% Performance</span>
             </div>
           </div>
         </div>
