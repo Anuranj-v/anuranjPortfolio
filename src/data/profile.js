@@ -45,7 +45,7 @@ const profile = {
 
   hero: {
     greeting: "Hello, I'm",
-    portraitImage: "/images/fullbody-avatar.png",
+    portraitImage: "/images/hero-composite-seamless.png",
     logoImage: "/images/av-logo.png",
   },
 
