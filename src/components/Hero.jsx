@@ -112,7 +112,8 @@ export default function Hero() {
             {/* Ambient & Floor Stage Lighting */}
             <div className="hero__stage-ambient" />
             <div className="hero__stage-floor-glow" />
-            <div className="hero__stage-floor-specular" />
+            <div className="hero__stage-pedestal-glow" />
+            <div className="hero__stage-shoes-glow" />
             <div className="hero__stage-contact-pedestal" />
             <div className="hero__stage-contact-shoes" />
 
