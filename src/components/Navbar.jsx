@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Menu, X, Download } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { ResumeCvModal } from './Resume';
 import './Navbar.css';
 
@@ -16,10 +16,11 @@ const navLinks = [
 
 export default function Navbar() {
   const [scrolled,    setScrolled]    = useState(false);
-  const [menuOpen,    setMenuOpen]    = useState(false);
   const [activeLink,  setActiveLink]  = useState('#home');
   const [cvModalOpen, setCvModalOpen] = useState(false);
-  const menuRef = useRef(null);
+
+  const pillListRef = useRef(null);
+  const pillRefs = useRef({});
 
   /* Scroll handler */
   useEffect(() => {
@@ -36,36 +37,41 @@ export default function Navbar() {
         }
       }
     };
-    window.addEventListener('scroll', onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  /* Close menu on outside click */
+  /* Smoothly keep active mobile pill centered horizontally without affecting page scroll */
   useEffect(() => {
-    const handleClick = (e) => {
-      if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false);
-    };
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, []);
+    const container = pillListRef.current;
+    const activeEl = pillRefs.current[activeLink];
+    if (!container || !activeEl) return;
+
+    const targetLeft =
+      activeEl.offsetLeft - container.clientWidth / 2 + activeEl.clientWidth / 2;
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: 'smooth',
+    });
+  }, [activeLink]);
 
   const handleNavClick = (href) => {
-    setMenuOpen(false);
+    setActiveLink(href);
     const el = document.getElementById(href.slice(1));
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleCvClick = (e) => {
     e.preventDefault();
-    setMenuOpen(false);
     setCvModalOpen(true);
   };
 
   return (
     <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`} role="navigation" aria-label="Main navigation">
+      {/* Desktop Navbar (unchanged) */}
       <div className="container navbar__inner">
         {/* Logo */}
-        <a className="navbar__logo" href="#home" onClick={() => handleNavClick('#home')} aria-label="Anuranj V – Home">
+        <a className="navbar__logo" href="#home" onClick={(e) => { e.preventDefault(); handleNavClick('#home'); }} aria-label="Anuranj V – Home">
           <span className="navbar__logo-icon">
             <img src="/images/av-logo.png" alt="Av Logo" className="navbar__logo-img" />
           </span>
@@ -102,50 +108,44 @@ export default function Navbar() {
           <Download size={16} />
           <span>Download CV</span>
         </a>
-
-        {/* Hamburger */}
-        <button
-          className="navbar__hamburger"
-          onClick={() => setMenuOpen(o => !o)}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-        >
-          {menuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
       </div>
 
-      {/* Mobile menu */}
-      <div
-        id="mobile-menu"
-        ref={menuRef}
-        className={`navbar__mobile ${menuOpen ? 'navbar__mobile--open' : ''}`}
-        aria-hidden={!menuOpen}
-      >
-        <ul role="list">
-          {navLinks.map(link => (
-            <li key={link.href}>
+      {/* Mobile Floating Monochrome Pill Navbar */}
+      <div className="navbar__mobile-pill-wrap">
+        <div className="navbar__mobile-pill" ref={pillListRef}>
+          {navLinks.map(link => {
+            const isActive = activeLink === link.href;
+            return (
               <a
-                className={`navbar__mobile-link ${activeLink === link.href ? 'navbar__mobile-link--active' : ''}`}
+                key={link.href}
+                ref={(el) => {
+                  pillRefs.current[link.href] = el;
+                }}
                 href={link.href}
-                onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
+                className={`navbar__pill-item ${isActive ? 'navbar__pill-item--active' : ''}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(link.href);
+                }}
+                aria-current={isActive ? 'page' : undefined}
               >
                 {link.label}
               </a>
-            </li>
-          ))}
-          <li>
-            <a
-              href="/resume.pdf"
-              className="btn btn-primary navbar__mobile-cv"
-              aria-label="View & Download CV"
-              onClick={handleCvClick}
-            >
-              <Download size={16} /> Download CV
-            </a>
-          </li>
-        </ul>
+            );
+          })}
+
+          <a
+            href="/resume.pdf"
+            className="navbar__pill-item navbar__pill-item--cv"
+            onClick={handleCvClick}
+            aria-label="View & Download CV"
+          >
+            <Download size={13} />
+            <span>CV</span>
+          </a>
+        </div>
       </div>
+
       <ResumeCvModal isOpen={cvModalOpen} onClose={() => setCvModalOpen(false)} />
     </nav>
   );
