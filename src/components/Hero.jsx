@@ -59,11 +59,9 @@ export default function Hero() {
           <h1 className="hero__name">{profile.name}</h1>
 
           <div className="hero__role-wrapper" aria-live="polite">
-            <span className="hero__role-prefix">&lt;</span>
             <span className="hero__role text-gradient" key={roleIndex}>
               {roles[roleIndex]}
             </span>
-            <span className="hero__role-prefix">/&gt;</span>
           </div>
 
           <p className="hero__tagline">{profile.tagline}</p>
