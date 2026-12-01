@@ -95,14 +95,15 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-md);
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.08);
+  background: color-mix(in srgb, var(--icon-color, #ffffff) 10%, rgba(255, 255, 255, 0.04));
+  border: 1px solid color-mix(in srgb, var(--icon-color, #ffffff) 22%, rgba(255, 255, 255, 0.08));
   transition: all var(--transition-base);
 }
 
 .skill-card:hover .skill-card__icon-wrap {
   border-color: var(--icon-color, #ffffff);
-  box-shadow: 0 0 20px color-mix(in srgb, var(--icon-color, #ffffff) 30%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--icon-color, #ffffff) 35%, transparent);
+  transform: translateY(-2px) scale(1.04);
 }
 
 .skill-card__icon {
