@@ -7,8 +7,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-top: 100px;
-  padding-bottom: 80px;
+  padding-top: 85px;
+  padding-bottom: 70px;
   overflow: hidden;
 }
 
@@ -83,22 +83,6 @@
 /* ── Content (left) ─────────────────────────────────────── */
 .hero__content {
   animation: fadeInUp 0.8s ease both;
-}
-
-.hero__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: 0.35rem 1rem;
-  border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  margin-bottom: var(--space-lg);
-  animation: pulse 2.5s ease-in-out infinite;
 }
 
 .hero__greeting {
@@ -238,21 +222,21 @@
   align-items: flex-end;
   justify-content: flex-end;
   width: 100%;
-  max-width: 520px;
-  height: 660px;
+  max-width: 620px;
+  height: clamp(700px, 82vh, 840px);
   margin: 0 auto;
 }
 
 /* Back ambient halo */
 .hero__stage-ambient {
   position: absolute;
-  top: 5%;
-  right: 15px;
-  width: 350px;
-  height: 520px;
+  top: 8%;
+  right: 20px;
+  width: 440px;
+  height: 620px;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08) 0%, transparent 68%);
-  filter: blur(65px);
+  filter: blur(75px);
   animation: pulseGlow 4s ease-in-out infinite;
   pointer-events: none;
   z-index: 0;
@@ -261,14 +245,14 @@
 /* Floor ambient spotlight glow */
 .hero__floor-ambient {
   position: absolute;
-  bottom: -16px;
+  bottom: -18px;
   left: 50%;
   transform: translateX(-50%);
-  width: 500px;
-  height: 55px;
+  width: 600px;
+  height: 65px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 55%, transparent 75%);
-  filter: blur(14px);
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.08) 55%, transparent 75%);
+  filter: blur(16px);
   pointer-events: none;
   z-index: 0;
 }
@@ -279,19 +263,19 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  height: 640px;
-  width: 172px;
-  margin-right: 35px;
+  height: 100%;
+  width: calc(clamp(700px, 82vh, 840px) * 0.268);
+  margin-right: 45px;
   z-index: 1;
 }
 
 /* Floor spotlight under pedestal */
 .hero__floor-spotlight-pedestal {
   position: absolute;
-  bottom: -10px;
-  right: calc(100% - 80px);
-  width: 210px;
-  height: 32px;
+  bottom: -12px;
+  right: calc(100% - 90px);
+  width: 250px;
+  height: 38px;
   border-radius: 50%;
   background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.15) 50%, transparent 75%);
   filter: blur(8px);
@@ -302,11 +286,11 @@
 /* Floor spotlight under shoes */
 .hero__floor-spotlight-shoes {
   position: absolute;
-  bottom: -10px;
+  bottom: -12px;
   left: 50%;
   transform: translateX(-50%);
-  width: 200px;
-  height: 32px;
+  width: 240px;
+  height: 38px;
   border-radius: 50%;
   background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.18) 50%, transparent 75%);
   filter: blur(8px);
@@ -317,10 +301,10 @@
 /* Contact shadow beneath pedestal */
 .hero__floor-shadow-pedestal {
   position: absolute;
-  bottom: -2px;
-  right: calc(100% - 28px);
-  width: 160px;
-  height: 10px;
+  bottom: -3px;
+  right: calc(100% - 32px);
+  width: clamp(170px, 20vw, 220px);
+  height: 12px;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, transparent 75%);
   filter: blur(3px);
@@ -331,11 +315,11 @@
 /* Contact shadow beneath shoes */
 .hero__floor-shadow-shoes {
   position: absolute;
-  bottom: -2px;
+  bottom: -3px;
   left: 50%;
   transform: translateX(-50%);
-  width: 155px;
-  height: 10px;
+  width: 180px;
+  height: 12px;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, transparent 75%);
   filter: blur(3px);
@@ -346,10 +330,10 @@
 /* ── 3D Monolithic Pedestal ──────────────────────────────── */
 .hero__pedestal {
   position: absolute;
-  right: calc(100% - 28px);
-  top: 36%;
-  height: 64%;
-  width: 160px;
+  right: calc(100% - 32px);
+  top: 38%;
+  height: 62%;
+  width: clamp(170px, 20vw, 220px);
   z-index: 1;
   pointer-events: none;
 }
@@ -357,14 +341,14 @@
 /* Top Face with 3D Depth */
 .hero__pedestal-top {
   position: absolute;
-  top: -20px;
+  top: -24px;
   left: 0;
   width: 100%;
-  height: 22px;
-  background: linear-gradient(135deg, #2e303a 0%, #1c1d25 60%, #121319 100%);
-  clip-path: polygon(10% 0%, 98% 0%, 100% 100%, 0% 100%);
+  height: 26px;
+  background: linear-gradient(135deg, #2a2c34 0%, #1a1b22 60%, #101116 100%);
+  clip-path: polygon(8% 0%, 96% 0%, 100% 100%, 0% 100%);
   border-top: 1.5px solid rgba(255, 255, 255, 0.7);
-  border-right: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.85);
   border-left: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.4);
 }
@@ -373,21 +357,21 @@
 .hero__pedestal-front {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #18191f 0%, #111216 40%, #08080a 100%);
+  background: linear-gradient(180deg, #17181f 0%, #0e0f14 40%, #08080a 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.35);
   border-left: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: -8px 0 25px rgba(0, 0, 0, 0.65);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.7);
 }
 
 /* Specular Vertical Edge */
 .hero__pedestal-edge {
   position: absolute;
-  top: -20px;
+  top: -24px;
   right: 0;
   width: 2px;
-  height: calc(100% + 20px);
-  background: linear-gradient(180deg, #ffffff 0%, #ffffff 30%, rgba(255, 255, 255, 0.75) 60%, rgba(255, 255, 255, 0.2) 85%, transparent 100%);
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 22px rgba(255, 255, 255, 0.35);
+  height: calc(100% + 24px);
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 32%, rgba(255, 255, 255, 0.8) 62%, rgba(255, 255, 255, 0.2) 88%, transparent 100%);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.85), 0 0 24px rgba(255, 255, 255, 0.4);
   z-index: 2;
 }
 
@@ -485,48 +469,48 @@
   }
 
   .hero__stage {
-    max-width: 440px;
-    height: 530px;
+    max-width: 480px;
+    height: 580px;
     justify-content: center;
   }
 
   .hero__avatar-unit {
-    height: 510px;
-    width: 138px;
-    margin-right: 20px;
+    height: 560px;
+    width: calc(560px * 0.268);
+    margin-right: 25px;
   }
 
   .hero__pedestal {
-    width: 130px;
-    right: calc(100% - 22px);
+    width: 145px;
+    right: calc(100% - 24px);
   }
 
   .hero__floor-shadow-pedestal {
-    width: 130px;
-    right: calc(100% - 22px);
+    width: 145px;
+    right: calc(100% - 24px);
   }
 }
 
 @media (max-width: 480px) {
   .hero__stage {
-    max-width: 340px;
-    height: 440px;
+    max-width: 360px;
+    height: 460px;
     justify-content: center;
   }
 
   .hero__avatar-unit {
-    height: 420px;
-    width: 115px;
-    margin-right: 15px;
+    height: 440px;
+    width: calc(440px * 0.268);
+    margin-right: 18px;
   }
 
   .hero__pedestal {
-    width: 108px;
+    width: 115px;
     right: calc(100% - 18px);
   }
 
   .hero__floor-shadow-pedestal {
-    width: 108px;
+    width: 115px;
     right: calc(100% - 18px);
   }
 }

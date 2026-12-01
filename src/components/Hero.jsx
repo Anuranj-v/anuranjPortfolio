@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ArrowRight, Mail, Activity } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import profile from '../data/profile';
 import './Hero.css';
 
@@ -54,11 +54,6 @@ export default function Hero() {
       <div className="container hero__inner">
         {/* ── LEFT COLUMN ─────────────────────────────── */}
         <div className="hero__content">
-          <div className="hero__badge">
-            <Activity size={14} />
-            Available for opportunities
-          </div>
-
           <p className="hero__greeting">{profile.hero.greeting}</p>
 
           <h1 className="hero__name">{profile.name}</h1>
