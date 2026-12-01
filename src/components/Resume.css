@@ -1,0 +1,648 @@
+/* Resume.css - Monochrome Animated Resume Section & Modal Styles */
+
+.resume-section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.015), transparent);
+}
+
+.resume-section__bg-glow {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(680px, 90vw);
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.06) 0%, rgba(196, 196, 196, 0.02) 55%, transparent 75%);
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.resume-section__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.resume-section__header {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* ── Centered 3D Stage ─────────────────────────────────────── */
+.resume-stage {
+  --card-w: 264px;
+  --card-h: 360px;
+
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.resume-stage--doc-active {
+  min-height: 520px;
+}
+
+/* ── CV Modal Overlay (when clicking Download CV in Navbar) ─ */
+.resume-cv-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay, 9999);
+  background: radial-gradient(circle at 50% 35%, rgba(24, 24, 28, 0.92) 0%, rgba(8, 8, 8, 0.97) 75%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2rem 1rem 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  animation: resumeModalFadeIn 260ms ease forwards;
+}
+
+@keyframes resumeModalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.resume-cv-modal__container {
+  width: 100%;
+  max-width: 820px;
+  margin: auto 0;
+}
+
+/* ── 3D White Resume-Paper Card (Monochrome) ───────────────── */
+.resume-card-wrap {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.resume-card__floor-shadow {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  width: 86%;
+  height: 28px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.65) 48%, transparent 76%);
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.resume-card-wrap--idle .resume-card__floor-shadow {
+  animation: resumeShadowBreath 3.6s ease-in-out infinite;
+}
+
+@keyframes resumeShadowBreath {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.9);
+    opacity: 0.6;
+  }
+}
+
+.resume-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(155deg, #ffffff 0%, #f7f7f8 72%, #ebebee 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    -6px 10px 0 -2px rgba(212, 212, 216, 0.85),
+    -11px 16px 0 -4px rgba(161, 161, 170, 0.55),
+    0 24px 48px rgba(0, 0, 0, 0.78),
+    0 0 28px rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: box-shadow 0.3s ease, filter 0.3s ease;
+  z-index: 1;
+}
+
+.resume-card-wrap--idle .resume-card:hover {
+  box-shadow:
+    -6px 12px 0 -2px rgba(228, 228, 231, 0.92),
+    -11px 18px 0 -4px rgba(180, 180, 188, 0.65),
+    0 32px 62px rgba(0, 0, 0, 0.85),
+    0 0 40px rgba(255, 255, 255, 0.24);
+}
+
+.resume-card:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 6px;
+}
+
+/* Entrance: 800ms ease-out */
+.resume-card-wrap--waiting .resume-card {
+  opacity: 0;
+  transform: rotateX(24deg) rotateY(-22deg) rotateZ(4deg) translateY(38px) scale(0.9);
+}
+
+.resume-card-wrap--entering .resume-card {
+  animation: resumeCardEnter 800ms ease-out forwards;
+}
+
+@keyframes resumeCardEnter {
+  from {
+    opacity: 0;
+    transform: rotateX(24deg) rotateY(-22deg) rotateZ(4deg) translateY(38px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(13deg) rotateY(-15deg) rotateZ(2.5deg) translateY(0px) scale(1);
+  }
+}
+
+/* Idle float: 3.6s infinite subtle movement */
+.resume-card-wrap--idle .resume-card {
+  opacity: 1;
+  transform: rotateX(13deg) rotateY(-15deg) rotateZ(2.5deg) translateY(0px);
+  animation: resumeCardFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes resumeCardFloat {
+  0%, 100% {
+    transform: rotateX(13deg) rotateY(-15deg) rotateZ(2.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(14.5deg) rotateY(-13.5deg) rotateZ(2deg) translateY(-10px);
+  }
+}
+
+/* Subtle paper detail edge & corner fold */
+.resume-card__paper-edge {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.45) 0%, transparent 45%, rgba(0, 0, 0, 0.05) 100%);
+  pointer-events: none;
+}
+
+.resume-card__corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(225deg, #c4c4c8 0%, #e4e4e7 48%, #ffffff 50%, transparent 52%);
+  box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+/* Monochrome ink lines on the white paper card */
+.resume-card__lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.resume-card__line {
+  position: absolute;
+  display: block;
+  border-radius: 2px;
+}
+
+.resume-card__line--title {
+  background: #111111;
+}
+
+.resume-card__line--sub {
+  background: #52525b;
+}
+
+.resume-card__line--rule {
+  background: #a1a1aa;
+}
+
+.resume-card__line--heading {
+  background: #18181b;
+}
+
+.resume-card__line--line {
+  background: #71717a;
+  opacity: 0.55;
+}
+
+/* Clear Monochrome CLICK HERE label */
+.resume-card__cta {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  padding: 0.52rem 1.15rem;
+  border-radius: 9999px;
+  background: #080808;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1.5px solid #ffffff;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.45),
+    0 0 0 4px rgba(8, 8, 8, 0.12);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  z-index: 2;
+}
+
+.resume-card-wrap--idle .resume-card:hover .resume-card__cta {
+  background: #18181b;
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.55),
+    0 0 0 6px rgba(8, 8, 8, 0.18);
+}
+
+.resume-card__cta--static {
+  pointer-events: none;
+}
+
+/* ── 3D Scattered Paper Fragments ──────────────────────────── */
+.resume-fragments {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  transform-style: preserve-3d;
+  transform: rotateX(13deg) rotateY(-15deg) rotateZ(2.5deg);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.resume-fragments--opening,
+.resume-fragments--closing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: calc(var(--card-h) * -0.5);
+  margin-left: calc(var(--card-w) * -0.5);
+}
+
+.resume-fragment {
+  position: absolute;
+  left: calc(var(--col) * 25%);
+  top: calc(var(--row) * 25%);
+  width: 25.2%;
+  height: 25.2%;
+  overflow: hidden;
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+  backface-visibility: visible;
+  will-change: transform, opacity;
+}
+
+.resume-fragment__content {
+  position: relative;
+  width: 400%;
+  height: 400%;
+  background: linear-gradient(155deg, #ffffff 0%, #f7f7f8 72%, #ebebee 100%);
+}
+
+/* Phase 1 (Click): 900ms 3D fragment scatter with 25ms stagger */
+.resume-fragments--exploding .resume-fragment {
+  animation: resumeFragExplode 525ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes resumeFragExplode {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+  }
+  100% {
+    opacity: 0.92;
+    transform:
+      translate3d(var(--tx), var(--ty), var(--tz))
+      rotateX(var(--rx))
+      rotateY(var(--ry))
+      rotateZ(var(--rz))
+      scale(0.88);
+  }
+}
+
+/* Phase 2 (Opening, 700ms): scattered fragments converge & dissolve into the emerging PDF */
+.resume-fragments--opening .resume-fragment {
+  animation: resumeFragMergeIntoDoc 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--delay) * 0.3);
+}
+
+@keyframes resumeFragMergeIntoDoc {
+  0% {
+    opacity: 0.92;
+    transform:
+      translate3d(var(--tx), var(--ty), var(--tz))
+      rotateX(var(--rx))
+      rotateY(var(--ry))
+      rotateZ(var(--rz))
+      scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 40px) rotateX(-8deg) rotateY(10deg) rotateZ(0deg) scale(1.35);
+  }
+}
+
+/* Close (800ms): fragments reappear scattered and re-assemble smoothly back into the card */
+.resume-fragments--closing .resume-fragment {
+  opacity: 0;
+  animation: resumeFragReassemble 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(240ms + (375ms - var(--delay)) * 0.28);
+}
+
+@keyframes resumeFragReassemble {
+  0% {
+    opacity: 0;
+    transform:
+      translate3d(var(--tx), var(--ty), var(--tz))
+      rotateX(var(--rx))
+      rotateY(var(--ry))
+      rotateZ(var(--rz))
+      scale(0.85);
+  }
+  30% {
+    opacity: 0.94;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+  }
+}
+
+/* ── Readable Resume PDF Preview ───────────────────────────── */
+.resume-doc-view {
+  width: 100%;
+  max-width: 790px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 4;
+}
+
+.resume-doc-view__bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 9999px;
+  background: rgba(18, 18, 22, 0.85);
+  border: 1px solid rgba(196, 196, 196, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.resume-doc-view--opening .resume-doc-view__bar {
+  opacity: 0;
+  animation: resumeBarFadeIn 320ms 380ms ease forwards;
+}
+
+.resume-doc-view--open .resume-doc-view__bar {
+  opacity: 1;
+}
+
+.resume-doc-view--closing .resume-doc-view__bar {
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+@keyframes resumeBarFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.resume-doc-view__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.resume-doc-view__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.48rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.resume-doc-view__btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+.resume-doc-view__btn--primary {
+  background: #ffffff;
+  color: #080808;
+  border-color: #ffffff;
+  font-weight: 700;
+}
+
+.resume-doc-view__btn--primary:hover {
+  background: #e5e5e5;
+  color: #080808;
+}
+
+.resume-doc-sheet {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    0 0 36px rgba(255, 255, 255, 0.08);
+  transform-origin: center center;
+}
+
+.resume-doc-sheet__pages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: #e5e5e8;
+}
+
+.resume-doc-sheet__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #ffffff;
+}
+
+.resume-doc-sheet__iframe {
+  width: 100%;
+  height: min(82vh, 960px);
+  border: none;
+  display: block;
+  background: #ffffff;
+}
+
+.resume-doc-sheet__loading {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  color: #334155;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* 700ms zoom-in + rotate-to-flat transition into readable document */
+.resume-doc-view--opening .resume-doc-sheet {
+  position: relative;
+  animation: resumeDocOpen 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.resume-doc-view--opening .resume-doc-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.72) 28%,
+    rgba(255, 255, 255, 0.9) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: resumeDocSheenSweep 650ms 50ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes resumeDocSheenSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+}
+
+@keyframes resumeDocOpen {
+  0% {
+    opacity: 0;
+    transform: perspective(1500px) scale(0.34) rotateX(20deg) rotateY(-16deg) rotateZ(3deg);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1500px) scale(1) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+}
+
+/* Completely stationary & readable once open */
+.resume-doc-view--open .resume-doc-sheet {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* Smooth 800ms close transition reversing back toward card */
+.resume-doc-view--closing .resume-doc-sheet {
+  animation: resumeDocClose 460ms cubic-bezier(0.4, 0, 0.85, 0.6) forwards;
+}
+
+@keyframes resumeDocClose {
+  0% {
+    opacity: 1;
+    transform: perspective(1500px) scale(1) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  70% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1500px) scale(0.32) rotateX(16deg) rotateY(-15deg) rotateZ(3deg);
+  }
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .resume-stage {
+    --card-w: 228px;
+    --card-h: 312px;
+    min-height: 360px;
+  }
+
+  .resume-stage--doc-active {
+    min-height: 440px;
+  }
+
+  .resume-doc-view__bar {
+    border-radius: 16px;
+    justify-content: center;
+  }
+
+  .resume-card__cta {
+    font-size: 0.72rem;
+    padding: 0.44rem 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .resume-stage {
+    --card-w: 204px;
+    --card-h: 280px;
+    min-height: 330px;
+  }
+
+  .resume-doc-view__btn {
+    padding: 0.42rem 0.82rem;
+    font-size: 0.76rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-card-wrap--entering .resume-card,
+  .resume-card-wrap--idle .resume-card,
+  .resume-card-wrap--idle .resume-card__floor-shadow,
+  .resume-fragment,
+  .resume-doc-view--opening .resume-doc-sheet,
+  .resume-doc-view--closing .resume-doc-sheet,
+  .resume-doc-view--opening .resume-doc-view__bar {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

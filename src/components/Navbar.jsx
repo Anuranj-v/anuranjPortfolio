@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, Download } from 'lucide-react';
-import profile from '../data/profile';
+import { ResumeCvModal } from './Resume';
 import './Navbar.css';
 
 const navLinks = [
@@ -10,13 +10,15 @@ const navLinks = [
   { label: 'Projects',     href: '#projects' },
   { label: 'Experience',   href: '#experience' },
   { label: 'Certificates', href: '#certificates' },
+  { label: 'Resume',       href: '#resume' },
   { label: 'Contact',      href: '#contact' },
 ];
 
 export default function Navbar() {
-  const [scrolled,   setScrolled]   = useState(false);
-  const [menuOpen,   setMenuOpen]   = useState(false);
-  const [activeLink, setActiveLink] = useState('#home');
+  const [scrolled,    setScrolled]    = useState(false);
+  const [menuOpen,    setMenuOpen]    = useState(false);
+  const [activeLink,  setActiveLink]  = useState('#home');
+  const [cvModalOpen, setCvModalOpen] = useState(false);
   const menuRef = useRef(null);
 
   /* Scroll handler */
@@ -53,6 +55,12 @@ export default function Navbar() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleCvClick = (e) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    setCvModalOpen(true);
+  };
+
   return (
     <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`} role="navigation" aria-label="Main navigation">
       <div className="container navbar__inner">
@@ -85,11 +93,11 @@ export default function Navbar() {
 
         {/* Download CV */}
         <a
-          href={profile.resumePath}
-          download="Anuranj_V_Resume.pdf"
+          href="/resume.pdf"
           className="btn btn-outline navbar__cv-btn"
-          aria-label="Download CV"
-          title="Download CV"
+          aria-label="View & Download CV"
+          title="View & Download CV"
+          onClick={handleCvClick}
         >
           <Download size={16} />
           <span>Download CV</span>
@@ -128,16 +136,17 @@ export default function Navbar() {
           ))}
           <li>
             <a
-              href={profile.resumePath}
-              download="Anuranj_V_Resume.pdf"
+              href="/resume.pdf"
               className="btn btn-primary navbar__mobile-cv"
-              aria-label="Download CV"
+              aria-label="View & Download CV"
+              onClick={handleCvClick}
             >
               <Download size={16} /> Download CV
             </a>
           </li>
         </ul>
       </div>
+      <ResumeCvModal isOpen={cvModalOpen} onClose={() => setCvModalOpen(false)} />
     </nav>
   );
 }
