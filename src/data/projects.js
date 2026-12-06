@@ -4,6 +4,27 @@
 
 const projects = [
   {
+    id: 5,
+    title: "IKEA Customer Analytics Dashboard",
+    category: "Data Analytics",
+    tools: "Python, MySQL, Power BI",
+    organization: "Data Analytics Project | 2026",
+    tags: ["Power BI", "Python", "MySQL", "RFM Analysis", "Customer Segmentation"],
+    description:
+      "End-to-end customer analytics dashboard transforming retail transaction data with Python, MySQL, and Power BI to uncover customer behaviour, RFM segmentation, revenue performance, and churn trends.",
+    features: [
+      "Business Overview: Tracked customer metrics, revenue, quantity sold, and invoice performance",
+      "RFM Analysis: Segmented customers into Champions, Loyal Customers, Potential Loyalists, and At Risk",
+      "Churn Analysis: Explored churn patterns across monthly, quarterly, and yearly trends",
+      "Customer Insights: Compared segment performance across customer counts, revenue, and RFM scores",
+      "Built interactive Power BI reports with KPI cards, visual charts, and dynamic slicers",
+    ],
+    image: "/images/projects/ikea-customer-analytics.jpg",
+    viewUrl: "https://www.linkedin.com/posts/anuranjv_ikea-customeranalytics-powerbi-ugcPost-7535084678815502336-tppj/",
+    githubUrl: "https://github.com/Anuranj-v",
+    featured: true,
+  },
+  {
     id: 1,
     title: "Sales Performance & Growth Analysis Dashboard",
     category: "Data Analytics",

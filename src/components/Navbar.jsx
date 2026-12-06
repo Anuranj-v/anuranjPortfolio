@@ -5,12 +5,12 @@ import './Navbar.css';
 
 const navLinks = [
   { label: 'Home',         href: '#home' },
-  { label: 'About',        href: '#about' },
   { label: 'Skills',       href: '#skills' },
   { label: 'Projects',     href: '#projects' },
+  { label: 'Resume',       href: '#resume' },
+  { label: 'About',        href: '#about' },
   { label: 'Experience',   href: '#experience' },
   { label: 'Certificates', href: '#certificates' },
-  { label: 'Resume',       href: '#resume' },
   { label: 'Contact',      href: '#contact' },
 ];
 
@@ -27,15 +27,19 @@ export default function Navbar() {
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
 
-      // Active section detection
-      const sections = navLinks.map(l => l.href.slice(1));
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && window.scrollY >= el.offsetTop - 120) {
-          setActiveLink(`#${sections[i]}`);
-          break;
+      // Active section detection independent of navLinks display order
+      const scrollPos = window.scrollY + 120;
+      let currentActive = navLinks[0].href;
+      let maxTop = -Infinity;
+
+      for (const link of navLinks) {
+        const el = document.getElementById(link.href.slice(1));
+        if (el && el.offsetTop <= scrollPos && el.offsetTop >= maxTop) {
+          maxTop = el.offsetTop;
+          currentActive = link.href;
         }
       }
+      setActiveLink(currentActive);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
