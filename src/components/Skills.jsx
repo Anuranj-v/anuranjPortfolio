@@ -1,29 +1,38 @@
 import { useState } from 'react';
+import { Star } from 'lucide-react';
 import {
-  FileSpreadsheet, BarChart2, Filter, Code2,
-  Database, Terminal, PieChart, Sparkles,
-  Layers, Star, Globe, Server, Cpu, Cloud, MessageSquare
-} from 'lucide-react';
+  PowerBiIcon,
+  TableauIcon,
+  DashboardIcon,
+  DaxIcon,
+  PowerQueryIcon,
+  ExcelIcon,
+  EdaIcon,
+  DataCleanIcon,
+  SqlIcon,
+  PythonIcon,
+  ReactIcon,
+  DjangoIcon,
+  MysqlPhpIcon,
+} from './TechIcons';
 import skills from '../data/skills';
 import './Skills.css';
 
-// Map icon name string → Lucide component
+// Map skill icon key → custom full-color brand SVG component
 const iconMap = {
-  FileSpreadsheet,
-  BarChart2,
-  Filter,
-  Code2,
-  Database,
-  Terminal,
-  PieChart,
-  Sparkles,
-  Layers,
-  Star,
-  Globe,
-  Server,
-  Cpu,
-  Cloud,
-  MessageSquare,
+  PowerBI: PowerBiIcon,
+  Tableau: TableauIcon,
+  Dashboard: DashboardIcon,
+  DAX: DaxIcon,
+  PowerQuery: PowerQueryIcon,
+  Excel: ExcelIcon,
+  EDA: EdaIcon,
+  DataClean: DataCleanIcon,
+  SQL: SqlIcon,
+  Python: PythonIcon,
+  React: ReactIcon,
+  Django: DjangoIcon,
+  MySQL: MysqlPhpIcon,
 };
 
 const categories = ['All', ...Array.from(new Set(skills.map(s => s.category)))];
@@ -69,7 +78,9 @@ export default function Skills() {
             return (
               <div key={skill.id} className="skill-card glass-card" aria-label={skill.name}>
                 <div className="skill-card__icon-wrap" style={{ '--icon-color': skill.color }}>
-                  <Icon size={28} className="skill-card__icon" />
+                  <span className="skill-card__icon">
+                    <Icon size={32} />
+                  </span>
                   <div className="skill-card__icon-glow" />
                 </div>
 
@@ -77,16 +88,6 @@ export default function Skills() {
                   <h3 className="skill-card__name">{skill.name}</h3>
                   <p className="skill-card__desc">{skill.description}</p>
                   <span className="tag skill-card__cat">{skill.category}</span>
-                </div>
-
-                <div className="skill-card__bar-wrap" aria-label={`${skill.proficiency}% proficiency`}>
-                  <div className="skill-card__bar-track">
-                    <div
-                      className="skill-card__bar-fill"
-                      style={{ width: `${skill.proficiency}%`, '--skill-color': skill.color }}
-                    />
-                  </div>
-                  <span className="skill-card__bar-pct">{skill.proficiency}%</span>
                 </div>
               </div>
             );
