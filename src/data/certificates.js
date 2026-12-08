@@ -4,6 +4,17 @@
 
 const certificates = [
   {
+    id: 7,
+    title: "Data Analytics Job Simulation",
+    organization: "Deloitte (Issued by Forage)",
+    issueDate: "December 8, 2026",
+    description:
+      "Certificate of Completion for practical job simulation tasks in Data Analysis and Forensic Technology (Verification: 6b134487927347bdafb3c6df).",
+    certificateFile: "/images/certificates/deloitte-data-analytics.png",
+    certificateUrl: "/certificates/deloitte-data-analytics.pdf",
+    color: "#FFFFFF",
+  },
+  {
     id: 1,
     title: "MySQL Basics",
     organization: "Great Learning",
